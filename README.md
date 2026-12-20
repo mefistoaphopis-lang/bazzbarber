@@ -1,17 +1,17 @@
 # BazzBarber — strona internetowa
 
-Strona salonu BazzBarber (fryzjer męski, Warszawa Bemowo). Jedna strona z sekcjami: start, oferta i cennik, salon, galeria, kontakt z mapą dojazdu.
+Strona salonu BazzBarber (fryzjer męski, Warszawa Bemowo). Jedna strona z sekcjami: start, cennik, o salonie, galeria prac, kontakt z mapą dojazdu.
 
-Zwykłe pliki HTML, CSS i JS — bez budowania, bez bazy danych, bez zewnętrznych skryptów śledzących. Fonty i biblioteka mapy leżą w repozytorium, więc strona nie wymaga banera cookies.
+Zwykłe pliki HTML, CSS i JS — bez budowania, bez bazy danych, bez zewnętrznych skryptów śledzących. Fonty i biblioteka mapy leżą w repozytorium.
 
 ## Co gdzie zmienić
 
 | Co | Gdzie |
 | --- | --- |
 | Link do kalendarza rezerwacji, telefon, profile społecznościowe, status „Wkrótce otwarcie” | `assets/js/config.js` |
-| Ceny i nazwy usług | `index.html`, sekcja `id="oferta"` |
-| Godziny otwarcia | `index.html` (tabela w sekcji `id="kontakt"`) oraz stała `HOURS` w `assets/js/main.js` |
-| Zdjęcia w galerii | `index.html`, sekcja `id="galeria"`; pliki w `assets/img/` |
+| Ceny i nazwy usług | `index.html`, sekcja `id="cennik"` |
+| Godziny otwarcia | `index.html` (start i sekcja `id="kontakt"`) oraz stała `HOURS` w `assets/js/main.js` |
+| Zdjęcia w galerii prac | `index.html`, sekcja `id="galeria"`; pliki w `assets/img/` |
 | Kolory i typografia | zmienne na górze `assets/css/style.css` |
 
 ### Rezerwacja online
@@ -20,20 +20,21 @@ Dopóki `bookingUrl` w `assets/js/config.js` jest puste, przyciski „Zarezerwuj
 
 ### Otwarcie salonu
 
-Po otwarciu ustaw `opened: true`. Strona zacznie sama pokazywać „Otwarte · do 18:00” albo „Zamknięte · otwieramy jutro o 8:00” według godzin otwarcia (czas warszawski).
+Po otwarciu ustaw `opened: true`. Napis „Wkrótce otwarcie” zamieni się na „Otwarte do 18:00” albo „Zamknięte, otwieramy jutro o 8:00”, według godzin otwarcia (czas warszawski).
 
-### Zdjęcia strzyżeń
+### Galeria prac
 
-Kafelki „Zdjęcie wkrótce” w galerii to miejsca na zdjęcia prac. Żeby podmienić kafelek, zastąp element `<li class="tile tile--soon">…</li>` takim wzorem:
+Galeria ma sześć pustych miejsc na zdjęcia strzyżeń. Żeby dodać zdjęcie, zastąp jedno puste `<li></li>` takim wzorem:
 
 ```html
-<li class="tile">
-  <button class="tile__btn" type="button" data-full="assets/img/NAZWA.webp" data-w="1200" data-h="1500" data-caption="Skin fade">
-    <img src="assets/img/NAZWA.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Opis zdjęcia">
-    <span class="tile__cap"><span>Skin fade</span><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span>
+<li>
+  <button type="button" data-full="assets/img/NAZWA.webp" data-caption="Krótki podpis">
+    <img src="assets/img/NAZWA.webp" loading="lazy" alt="Opis zdjęcia">
   </button>
 </li>
 ```
+
+Kliknięcie w zdjęcie otwiera powiększenie. Kolejne miejsca dodaje się, dopisując następne `<li>`.
 
 ## Wdrożenie na docelowej domenie
 
@@ -49,9 +50,16 @@ python3 -m http.server 4173
 
 Potem otwórz `http://localhost:4173`.
 
-## Licencje
+## Zdjęcia i licencje
+
+Zdjęcia nastrojowe pochodzą z serwisu Unsplash (licencja Unsplash: bezpłatne użycie komercyjne, bez obowiązku podpisu):
+
+- `hero-*.webp` i `about-*.webp` — Amr Taha, unsplash.com/@amr_taha
+- `band-*.webp` — Tá Focando, unsplash.com/@tafocandofotoefilme
+
+Pozostałe:
 
 - Fonty Oranienbaum i Montserrat — SIL Open Font License 1.1 (`assets/fonts/`).
 - Leaflet — BSD-2-Clause (`assets/vendor/leaflet/`).
 - Dane mapy — © autorzy OpenStreetMap.
-- Logo, zdjęcia i treści — BazzBarber.
+- Logo i treści — BazzBarber.

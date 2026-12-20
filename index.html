@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BazzBarber — fryzjer męski i barber | Warszawa Bemowo</title>
-  <meta name="description" content="BazzBarber to fryzjer męski na warszawskim Bemowie: strzyżenie, broda, oferta dla ojców i synów. Powstańców Śląskich 106, lokal 201. Pon.–sob. 8:00–18:00.">
+  <title>BazzBarber — fryzjer męski | Warszawa Bemowo</title>
+  <meta name="description" content="BazzBarber, fryzjer męski na warszawskim Bemowie. Strzyżenie i broda. Powstańców Śląskich 106, lokal 201. Poniedziałek–sobota 8:00–18:00.">
   <!-- Wersja pokazowa: wyłączona z indeksowania. Usuń tę linię przy wdrożeniu na domenie docelowej. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0e0e0f">
+  <meta name="theme-color" content="#131313">
   <meta name="format-detection" content="telephone=no">
 
   <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="BazzBarber">
   <meta property="og:url" content="https://mefistoaphopis-lang.github.io/bazzbarber/">
   <meta property="og:title" content="BazzBarber — fryzjer męski na Bemowie">
-  <meta property="og:description" content="Strzyżenie, broda i oferta dla ojców z synami. Powstańców Śląskich 106, lokal 201. Pon.–sob. 8:00–18:00.">
+  <meta property="og:description" content="Strzyżenie i broda. Powstańców Śląskich 106, lokal 201. Poniedziałek–sobota 8:00–18:00.">
   <meta property="og:image" content="https://mefistoaphopis-lang.github.io/bazzbarber/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +25,6 @@
   <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-  <script>document.documentElement.className += ' js';</script>
   <link rel="preload" href="assets/fonts/oranienbaum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/oranienbaum-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,8 +36,8 @@
     "@context": "https://schema.org",
     "@type": "BarberShop",
     "name": "BazzBarber",
-    "description": "Fryzjer męski i barber na warszawskim Bemowie: strzyżenie, broda, oferta rodzinna.",
-    "image": "https://mefistoaphopis-lang.github.io/bazzbarber/assets/img/witryna.jpg",
+    "description": "Fryzjer męski na warszawskim Bemowie: strzyżenie i broda.",
+    "image": "https://mefistoaphopis-lang.github.io/bazzbarber/assets/img/og.jpg",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "ul. Powstańców Śląskich 106, lok. 201",
@@ -63,55 +62,22 @@
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
 
-  <!-- Ikony -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-door" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.56v16.16a1 1 0 0 1-1.24.97L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56Z"/></symbol>
-    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
-    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/><path d="M5 11h14a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1Z"/><path d="M12 15v4"/><path d="M8 21h8"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><path d="M17.5 6.5h.01"/></symbol>
-    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
-    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></symbol>
-  </svg>
-
-  <!-- Nagłówek -->
   <header class="header" id="top">
     <div class="wrap header__in">
-      <a class="brand" href="#top" aria-label="BazzBarber — strona główna">
+      <a class="brand" href="#top" aria-label="BazzBarber, strona główna">
         <img class="brand__mark" src="assets/img/mark-light.svg" width="510" height="466" alt="">
         <img class="brand__word" src="assets/img/word-light.svg" width="873" height="89" alt="BazzBarber">
       </a>
 
       <nav class="nav" id="menu" aria-label="Główna nawigacja">
-        <ul class="nav__list">
-          <li><a href="#oferta">Oferta i&nbsp;cennik</a></li>
-          <li><a href="#salon">Salon</a></li>
-          <li><a href="#galeria">Galeria</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
-        <a class="btn btn--primary nav__cta" href="#kontakt" data-book>
-          <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>
-          <span>Zarezerwuj wizytę</span>
-        </a>
+        <a href="#cennik">Cennik</a>
+        <a href="#salon">O&nbsp;salonie</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="btn btn--copper" href="#kontakt" data-book>Zarezerwuj wizytę</a>
       </nav>
 
-      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Otwórz menu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
     </div>
   </header>
 
@@ -119,432 +85,223 @@
 
     <!-- Start -->
     <section class="hero">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="status" data-status>
-            <span class="status__dot" aria-hidden="true"></span>
-            <span data-status-text>Wkrótce otwarcie</span>
-          </p>
+      <div class="hero__text">
+        <p class="hero__status" data-status>Wkrótce otwarcie</p>
+        <h1 class="hero__title"><span>Fryzjer męski</span> <span>na Bemowie</span></h1>
+        <p class="hero__lead">Strzyżenie i&nbsp;broda w&nbsp;pawilonie przy Targowisku Bemowo. Umów termin online albo wejdź prosto z&nbsp;ulicy.</p>
+        <div class="hero__actions">
+          <a class="btn btn--copper" href="#kontakt" data-book>Zarezerwuj wizytę</a>
+          <a class="link" href="#cennik">Zobacz cennik</a>
+        </div>
 
-          <h1 class="hero__title">
-            <span class="hero__line">Fryzjer męski</span>
-            <span class="hero__line hero__line--cu">na Bemowie</span>
-          </h1>
+        <dl class="rows hero__info">
+          <div>
+            <dt>Adres</dt>
+            <dd>ul. Powstańców Śląskich 106, lok.&nbsp;201<br>Targowisko Bemowo, Warszawa</dd>
+          </div>
+          <div>
+            <dt>Godziny</dt>
+            <dd>Poniedziałek–sobota<br>8:00–18:00</dd>
+          </div>
+        </dl>
+      </div>
 
-          <p class="signline" aria-label="Strzyżenie i broda">
-            <svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg>
-            <span class="signline__rule" aria-hidden="true"></span>
-            <span>Strzyżenie</span><span class="signline__dot" aria-hidden="true">•</span><span>Broda</span>
-            <span class="signline__rule" aria-hidden="true"></span>
-          </p>
+      <div class="hero__photo">
+        <img src="assets/img/hero-1200.webp"
+             srcset="assets/img/hero-760.webp 760w, assets/img/hero-1200.webp 1200w"
+             sizes="(max-width: 860px) 100vw, 42vw"
+             width="1200" height="1800" fetchpriority="high" decoding="async"
+             alt="Nożyczki fryzjerskie i grzebienie na drewnianym blacie">
+      </div>
+    </section>
 
-          <p class="hero__lead">
-            Strzyżenie nożyczkami i&nbsp;maszynką, fade, broda oraz pakiety dla ojców z&nbsp;synami.
-            Umów wizytę online albo wejdź prosto z&nbsp;targowiska, kiedy fotel jest wolny.
-          </p>
+    <!-- Cennik -->
+    <section class="section" id="cennik">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <h2>Cennik</h2>
+          <p>Ceny brutto. Płatność kartą lub gotówką.</p>
+        </header>
 
-          <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="#kontakt" data-book>
-              <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>
-              <span>Zarezerwuj wizytę</span>
-            </a>
-            <a class="btn btn--ghost btn--lg" href="#oferta">
-              <span>Zobacz cennik</span>
-              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
+        <div class="prices">
+          <div class="prices__group">
+            <h3>Włosy</h3>
+            <ul>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Strzyżenie męskie</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">80&nbsp;zł</span></div>
+                <p class="price__note">Nożyczki i&nbsp;maszynka, także fade</p>
+              </li>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Strzyżenie maszynką</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">60&nbsp;zł</span></div>
+                <p class="price__note">Na jedną długość</p>
+              </li>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Odświeżenie boków</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">50&nbsp;zł</span></div>
+              </li>
+            </ul>
           </div>
 
+          <div class="prices__group">
+            <h3>Broda</h3>
+            <ul>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Broda</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">60&nbsp;zł</span></div>
+                <p class="price__note">Strzyżenie i&nbsp;modelowanie</p>
+              </li>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Włosy + broda</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">120&nbsp;zł</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="prices__group">
+            <h3>Rodzinnie</h3>
+            <ul>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Strzyżenie dziecka</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">50&nbsp;zł</span></div>
+              </li>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Senior 60+</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">50&nbsp;zł</span></div>
+              </li>
+              <li class="price">
+                <div class="price__row"><span class="price__name">Ojciec + syn</span><span class="price__dots" aria-hidden="true"></span><span class="price__value">100&nbsp;zł</span></div>
+                <p class="price__note">Dwa strzyżenia podczas jednej wizyty</p>
+              </li>
+            </ul>
+          </div>
+
+          <p class="prices__cta"><a class="btn btn--dark" href="#kontakt" data-book>Zarezerwuj wizytę</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- O salonie -->
+    <section class="section" id="salon">
+      <div class="wrap about">
+        <figure class="about__photo">
+          <img src="assets/img/about-1000.webp"
+               srcset="assets/img/about-640.webp 640w, assets/img/about-1000.webp 1000w"
+               sizes="(max-width: 860px) 100vw, 480px"
+               width="1000" height="1500" loading="lazy" decoding="async"
+               alt="Maszynka do strzyżenia w dłoni barbera">
+        </figure>
+
+        <div class="about__body">
+          <h2>O&nbsp;salonie</h2>
+          <p class="about__text">BazzBarber to mały zakład fryzjerski dla mężczyzn w&nbsp;pawilonie przy Targowisku Bemowo. Strzyżemy włosy i&nbsp;brody, przyjmujemy też dzieci i&nbsp;seniorów.</p>
+
           <dl class="facts">
-            <div class="facts__item">
-              <dt><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Pon.–sob.</dt>
-              <dd>8:00–18:00</dd>
+            <div>
+              <dt>Rezerwacja</dt>
+              <dd>Termin wybierzesz online, w&nbsp;kalendarzu rezerwacji.</dd>
             </div>
-            <div class="facts__item">
-              <dt><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Targowisko Bemowo</dt>
-              <dd>Powstańców Śląskich 106, lok.&nbsp;201</dd>
+            <div>
+              <dt>Bez zapisu</dt>
+              <dd>Jeśli fotel jest wolny, można wejść prosto z&nbsp;ulicy.</dd>
             </div>
-            <div class="facts__item">
-              <dt><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg>Strzyżenie</dt>
-              <dd>od 50&nbsp;zł</dd>
+            <div>
+              <dt>Płatność</dt>
+              <dd>Na miejscu, kartą lub gotówką.</dd>
             </div>
           </dl>
         </div>
-
-        <div class="hero__visual">
-          <figure class="shot">
-            <img src="assets/img/witryna-1288.webp"
-                 srcset="assets/img/witryna-800.webp 800w, assets/img/witryna-1288.webp 1288w"
-                 sizes="(max-width: 900px) 92vw, 520px"
-                 width="1288" height="1464" fetchpriority="high" decoding="async"
-                 alt="Czarny pawilon BazzBarber nocą: szyld „Fryzjer męski — strzyżenie, broda” i podświetlane logo nad drzwiami z numerem 201">
-            <figcaption class="shot__cap">
-              <span>Pawilon 201</span>
-              <span>Targowisko Bemowo</span>
-            </figcaption>
-            <span class="shot__corner shot__corner--tl" aria-hidden="true"></span>
-            <span class="shot__corner shot__corner--br" aria-hidden="true"></span>
-          </figure>
-
-          <div class="pole" aria-hidden="true"><span class="pole__cap"></span><span class="pole__body"></span><span class="pole__cap"></span></div>
-
-          <div class="stamp" aria-hidden="true">
-            <svg class="stamp__ring" viewBox="0 0 200 200">
-              <defs><path id="stamp-path" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1 -156 0"/></defs>
-              <text><textPath href="#stamp-path" startOffset="0">FRYZJER MĘSKI • STRZYŻENIE • BRODA • BEMOWO •</textPath></text>
-            </svg>
-            <img class="stamp__mark" src="assets/img/mark-light.svg" width="510" height="466" alt="">
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Pasek -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <span>Strzyżenie męskie</span><i>•</i><span>Fade</span><i>•</i><span>Buzz cut</span><i>•</i><span>Broda</span><i>•</i><span>Włosy + broda</span><i>•</i><span>Ojciec + syn</span><i>•</i><span>Odsiwianie</span><i>•</i><span>Mycie i stylizacja</span><i>•</i>
-        <span>Strzyżenie męskie</span><i>•</i><span>Fade</span><i>•</i><span>Buzz cut</span><i>•</i><span>Broda</span><i>•</i><span>Włosy + broda</span><i>•</i><span>Ojciec + syn</span><i>•</i><span>Odsiwianie</span><i>•</i><span>Mycie i stylizacja</span><i>•</i>
-      </div>
-    </div>
-
-    <!-- Oferta i cennik -->
-    <section class="section section--paper" id="oferta">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="kicker"><span class="kicker__rule" aria-hidden="true"></span>Oferta i&nbsp;cennik<span class="kicker__rule" aria-hidden="true"></span></p>
-          <h2 class="title">Jasne ceny, równe cięcie</h2>
-          <p class="lead">Wybierz usługę i&nbsp;zarezerwuj termin online. Na miejscu zapłacisz kartą albo gotówką.</p>
+    <!-- Galeria prac -->
+    <section class="section" id="galeria">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <h2>Galeria prac</h2>
+          <p>Zdjęcia strzyżeń pojawią się tutaj po otwarciu salonu.</p>
         </header>
 
-        <div class="picks">
-          <article class="pick reveal">
-            <span class="pick__tag">Klasyka</span>
-            <h3 class="pick__name">Strzyżenie męskie</h3>
-            <p class="pick__desc">Nożyczki i&nbsp;maszynka, także cieniowanie typu fade.</p>
-            <p class="pick__price"><span>80</span>&nbsp;zł</p>
-          </article>
-          <article class="pick pick--dark reveal">
-            <span class="pick__tag">Pakiet</span>
-            <h3 class="pick__name">Włosy + broda</h3>
-            <p class="pick__desc">Strzyżenie i&nbsp;modelowanie brody podczas jednej wizyty.</p>
-            <p class="pick__price"><span>120</span>&nbsp;zł</p>
-          </article>
-          <article class="pick reveal">
-            <span class="pick__tag">Rodzinnie</span>
-            <h3 class="pick__name">Ojciec + syn</h3>
-            <p class="pick__desc">Dwa strzyżenia podczas jednej wizyty.</p>
-            <p class="pick__price"><span>100</span>&nbsp;zł</p>
-          </article>
-        </div>
-
-        <div class="menu reveal">
-          <div class="menu__col">
-            <section class="menu__group" aria-labelledby="g-wlosy">
-              <h3 class="menu__title" id="g-wlosy">Włosy</h3>
-              <ul class="menu__list">
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Strzyżenie męskie</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">80&nbsp;zł</span></div>
-                  <p class="row__note">Nożyczki i&nbsp;maszynka, także fade</p>
-                </li>
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Strzyżenie maszynką</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">60&nbsp;zł</span></div>
-                  <p class="row__note">Jedna długość, czyli buzz cut</p>
-                </li>
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Odświeżenie boków</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">50–60&nbsp;zł</span></div>
-                  <p class="row__note">Szybka poprawka między wizytami</p>
-                </li>
-              </ul>
-            </section>
-
-            <section class="menu__group" aria-labelledby="g-broda">
-              <h3 class="menu__title" id="g-broda">Broda</h3>
-              <ul class="menu__list">
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Strzyżenie i&nbsp;modelowanie brody</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">60&nbsp;zł</span></div>
-                </li>
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Włosy + broda</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">120&nbsp;zł</span></div>
-                  <p class="row__note">Pakiet: strzyżenie i&nbsp;broda w&nbsp;jednej wizycie</p>
-                </li>
-              </ul>
-            </section>
-          </div>
-
-          <div class="menu__col">
-            <section class="menu__group" aria-labelledby="g-rodzina">
-              <h3 class="menu__title" id="g-rodzina">Rodzinnie</h3>
-              <ul class="menu__list">
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Strzyżenie dziecka</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">50&nbsp;zł</span></div>
-                </li>
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Senior 60+</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">50&nbsp;zł</span></div>
-                </li>
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Ojciec + syn</span><span class="row__dots" aria-hidden="true"></span><span class="row__price">100&nbsp;zł</span></div>
-                  <p class="row__note">Pakiet: dwa strzyżenia, 50&nbsp;zł za osobę</p>
-                </li>
-              </ul>
-            </section>
-
-            <section class="menu__group" aria-labelledby="g-dodatki">
-              <h3 class="menu__title" id="g-dodatki">Dodatkowo</h3>
-              <ul class="menu__list">
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Mycie i&nbsp;stylizacja włosów</span><span class="row__dots" aria-hidden="true"></span><span class="row__price row__price--soft">wycena w&nbsp;salonie</span></div>
-                </li>
-                <li class="row">
-                  <div class="row__main"><span class="row__name">Odsiwianie włosów i&nbsp;brody</span><span class="row__dots" aria-hidden="true"></span><span class="row__price row__price--soft">wycena w&nbsp;salonie</span></div>
-                </li>
-              </ul>
-            </section>
-          </div>
-        </div>
-
-        <div class="menu__foot reveal">
-          <p>Ceny brutto. Płatność kartą lub gotówką.</p>
-          <a class="btn btn--dark" href="#kontakt" data-book>
-            <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>
-            <span>Zarezerwuj wizytę</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Salon -->
-    <section class="section section--dark" id="salon">
-      <div class="wrap salon">
-        <div class="salon__intro reveal">
-          <p class="kicker kicker--left"><span class="kicker__rule" aria-hidden="true"></span>Salon</p>
-          <h2 class="title">Mały pawilon, pełny standard</h2>
-          <p class="lead">
-            BazzBarber działa w&nbsp;pawilonie usługowo-handlowym przy Targowisku Bemowo.
-            W&nbsp;środku czekają dwa stanowiska barberskie, stanowisko do mycia głowy
-            i&nbsp;miejsce, w&nbsp;którym spokojnie poczekasz na swoją kolej.
-          </p>
-
-          <div class="lightbox-sign" role="img" aria-label="Podświetlany kaseton z logo BazzBarber">
-            <img src="assets/img/logo.svg" width="873" height="602" alt="" loading="lazy">
-          </div>
-        </div>
-
-        <ul class="perks">
-          <li class="perk reveal">
-            <svg class="i perk__icon" aria-hidden="true"><use href="#i-chair"/></svg>
-            <h3 class="perk__name">Dwa stanowiska</h3>
-            <p class="perk__text">Dwa w&nbsp;pełni wyposażone fotele — wygodnie także dla duetu ojciec + syn.</p>
-          </li>
-          <li class="perk reveal">
-            <svg class="i perk__icon" aria-hidden="true"><use href="#i-shield"/></svg>
-            <h3 class="perk__name">Czyste narzędzia</h3>
-            <p class="perk__text">Dezynfekcja i&nbsp;sterylizacja narzędzi, jednorazowe kołnierzyki i&nbsp;ręczniki dla każdego klienta.</p>
-          </li>
-          <li class="perk reveal">
-            <svg class="i perk__icon" aria-hidden="true"><use href="#i-door"/></svg>
-            <h3 class="perk__name">Także bez rezerwacji</h3>
-            <p class="perk__text">Fotel jest wolny? Siadasz od razu. Pewny termin zarezerwujesz online.</p>
-          </li>
-          <li class="perk reveal">
-            <svg class="i perk__icon" aria-hidden="true"><use href="#i-snow"/></svg>
-            <h3 class="perk__name">Klimatyzacja</h3>
-            <p class="perk__text">Przyjemnie w&nbsp;upał i&nbsp;w&nbsp;mróz, o&nbsp;każdej porze roku.</p>
-          </li>
-          <li class="perk reveal">
-            <svg class="i perk__icon" aria-hidden="true"><use href="#i-drop"/></svg>
-            <h3 class="perk__name">Mycie głowy</h3>
-            <p class="perk__text">Profesjonalne stanowisko do mycia — przed strzyżeniem albo po nim.</p>
-          </li>
-          <li class="perk reveal">
-            <svg class="i perk__icon" aria-hidden="true"><use href="#i-card"/></svg>
-            <h3 class="perk__name">Karta lub gotówka</h3>
-            <p class="perk__text">Płacisz tak, jak Ci wygodnie.</p>
-          </li>
+        <!-- Puste miejsca na zdjęcia prac. Jak dodać zdjęcie: patrz README. -->
+        <ul class="gallery">
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
         </ul>
       </div>
     </section>
 
-    <!-- Galeria -->
-    <section class="section section--paper" id="galeria">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="kicker"><span class="kicker__rule" aria-hidden="true"></span>Galeria<span class="kicker__rule" aria-hidden="true"></span></p>
-          <h2 class="title">Galeria prac</h2>
-          <p class="lead">Zdjęcia strzyżeń pojawią się tutaj zaraz po otwarciu. Na razie zobacz, jak wygląda nasz pawilon.</p>
-        </header>
-
-        <ul class="gallery reveal">
-          <li class="tile tile--big">
-            <button class="tile__btn" type="button" data-full="assets/img/witryna-1288.webp" data-w="1288" data-h="1464" data-caption="Pawilon BazzBarber — Powstańców Śląskich 106, lokal 201">
-              <img src="assets/img/witryna-800.webp" width="800" height="909" loading="lazy" decoding="async" alt="Pawilon BazzBarber nocą, widok od frontu">
-              <span class="tile__cap"><span>Pawilon 201</span><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span>
-            </button>
-          </li>
-          <li class="tile">
-            <button class="tile__btn" type="button" data-full="assets/img/szyld.webp" data-w="1060" data-h="660" data-caption="Szyld: Fryzjer męski — strzyżenie, broda">
-              <img src="assets/img/szyld.webp" width="1060" height="660" loading="lazy" decoding="async" alt="Czarny szyld z napisem „Fryzjer męski — strzyżenie, broda”">
-              <span class="tile__cap"><span>Szyld</span><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span>
-            </button>
-          </li>
-          <li class="tile">
-            <button class="tile__btn" type="button" data-full="assets/img/kaseton.webp" data-w="740" data-h="1000" data-caption="Podświetlane logo nad wejściem">
-              <img src="assets/img/kaseton.webp" width="740" height="1000" loading="lazy" decoding="async" alt="Podświetlany kaseton z logo BazzBarber nad drzwiami">
-              <span class="tile__cap"><span>Wejście</span><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></span>
-            </button>
-          </li>
-          <li class="tile tile--soon"><div class="soon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><strong>Skin fade</strong><span>Zdjęcie wkrótce</span></div></li>
-          <li class="tile tile--soon"><div class="soon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><strong>Klasyczne strzyżenie</strong><span>Zdjęcie wkrótce</span></div></li>
-          <li class="tile tile--soon"><div class="soon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><strong>Buzz cut</strong><span>Zdjęcie wkrótce</span></div></li>
-          <li class="tile tile--soon"><div class="soon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><strong>Broda</strong><span>Zdjęcie wkrótce</span></div></li>
-          <li class="tile tile--soon"><div class="soon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><strong>Włosy + broda</strong><span>Zdjęcie wkrótce</span></div></li>
-          <li class="tile tile--soon"><div class="soon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><strong>Ojciec + syn</strong><span>Zdjęcie wkrótce</span></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Wezwanie do rezerwacji -->
-    <section class="band" aria-labelledby="band-title">
-      <div class="band__stripes" aria-hidden="true"></div>
-      <div class="wrap band__in reveal">
-        <div>
-          <h2 class="band__title" id="band-title">Usiądź w&nbsp;fotelu</h2>
-          <p class="band__text">Zarezerwuj termin online albo wpadnij bez zapisów.</p>
-        </div>
-        <a class="btn btn--dark btn--lg" href="#kontakt" data-book>
-          <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>
-          <span>Zarezerwuj wizytę</span>
-        </a>
-      </div>
-    </section>
+    <!-- Zdjęcie na całą szerokość -->
+    <figure class="band">
+      <img src="assets/img/band-1400.webp"
+           srcset="assets/img/band-800.webp 800w, assets/img/band-1400.webp 1400w, assets/img/band-2400.webp 2400w"
+           sizes="100vw" width="2400" height="1600" loading="lazy" decoding="async"
+           alt="Dłonie barbera z grzebieniem i nożyczkami">
+    </figure>
 
     <!-- Kontakt -->
-    <section class="section section--dark section--contact" id="kontakt">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="kicker"><span class="kicker__rule" aria-hidden="true"></span>Kontakt i&nbsp;dojazd<span class="kicker__rule" aria-hidden="true"></span></p>
-          <h2 class="title">Jak do nas trafić</h2>
-        </header>
+    <section class="section section--dark" id="kontakt">
+      <div class="wrap contact">
+        <div class="contact__info">
+          <h2>Kontakt</h2>
 
-        <div class="contact">
-          <div class="contact__card reveal">
-            <div class="contact__block">
-              <h3 class="contact__label"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Adres</h3>
-              <address class="contact__addr">
-                <strong>BazzBarber</strong><br>
-                ul. Powstańców Śląskich 106, lokal&nbsp;201<br>
-                01-466 Warszawa, Bemowo
-              </address>
-              <p class="contact__hint">Pawilon usługowo-handlowy na terenie Targowiska Bemowo przy ul.&nbsp;Wrocławskiej. Szukaj czarnego pawilonu z&nbsp;podświetlanym logo i&nbsp;numerem 201 nad drzwiami.</p>
+          <dl class="rows">
+            <div>
+              <dt>Adres</dt>
+              <dd>ul. Powstańców Śląskich 106, lokal&nbsp;201<br>01-466 Warszawa, Bemowo</dd>
             </div>
+            <div>
+              <dt>Godziny</dt>
+              <dd>Poniedziałek–sobota 8:00–18:00<br>Niedziela: zamknięte</dd>
+            </div>
+            <div>
+              <dt>Dojazd</dt>
+              <dd>Pawilon nr&nbsp;201 na terenie Targowiska Bemowo. Przystanek Wrocławska przy ul.&nbsp;Powstańców Śląskich.</dd>
+            </div>
+            <div data-links hidden>
+              <dt>Kontakt</dt>
+              <dd data-links-list></dd>
+            </div>
+          </dl>
 
-            <div class="contact__block">
-              <h3 class="contact__label"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Godziny otwarcia
-                <span class="pill" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>Wkrótce otwarcie</span></span>
-              </h3>
-              <table class="hours">
-                <tbody>
-                  <tr data-day="1"><th scope="row">Poniedziałek</th><td>8:00–18:00</td></tr>
-                  <tr data-day="2"><th scope="row">Wtorek</th><td>8:00–18:00</td></tr>
-                  <tr data-day="3"><th scope="row">Środa</th><td>8:00–18:00</td></tr>
-                  <tr data-day="4"><th scope="row">Czwartek</th><td>8:00–18:00</td></tr>
-                  <tr data-day="5"><th scope="row">Piątek</th><td>8:00–18:00</td></tr>
-                  <tr data-day="6"><th scope="row">Sobota</th><td>8:00–18:00</td></tr>
-                  <tr data-day="0" class="is-closed"><th scope="row">Niedziela</th><td>zamknięte</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="contact__block contact__block--links" data-links hidden>
-              <h3 class="contact__label"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Kontakt</h3>
-              <ul class="links" data-links-list></ul>
-            </div>
-
-            <div class="contact__actions">
-              <a class="btn btn--primary" href="#kontakt" data-book>
-                <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>
-                <span>Zarezerwuj wizytę</span>
-              </a>
-              <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Powsta%C5%84c%C3%B3w+%C5%9Al%C4%85skich+106%2C+01-466+Warszawa" target="_blank" rel="noopener">
-                <svg class="i" aria-hidden="true"><use href="#i-route"/></svg>
-                <span>Wyznacz trasę</span>
-              </a>
-            </div>
+          <div class="contact__actions">
+            <a class="btn btn--copper" href="#kontakt" data-book>Zarezerwuj wizytę</a>
+            <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Powsta%C5%84c%C3%B3w+%C5%9Al%C4%85skich+106%2C+01-466+Warszawa" target="_blank" rel="noopener">Wyznacz trasę</a>
           </div>
+        </div>
 
-          <div class="contact__map reveal">
-            <div class="map" id="map" data-lat="52.2552139" data-lng="20.9190241" role="region" aria-label="Mapa dojazdu do BazzBarber">
-              <noscript><p class="map__fallback">Mapa wymaga JavaScript. Adres: ul. Powstańców Śląskich 106, lokal 201, Warszawa.</p></noscript>
-            </div>
-            <ul class="ways">
-              <li><strong>Na miejscu</strong><span>Czarny pawilon nr&nbsp;201 na terenie targowiska, z&nbsp;podświetlanym logo nad drzwiami.</span></li>
-              <li><strong>Komunikacją</strong><span>Przystanek Wrocławska przy ul.&nbsp;Powstańców Śląskich, tuż obok targowiska.</span></li>
-            </ul>
-          </div>
+        <div class="map" id="map" data-lat="52.2552139" data-lng="20.9190241" role="region" aria-label="Mapa dojazdu do BazzBarber">
+          <noscript><p class="map__fallback">Mapa wymaga JavaScript. Adres: ul. Powstańców Śląskich 106, lokal 201, Warszawa.</p></noscript>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Stopka -->
   <footer class="footer">
-    <div class="footer__stripes" aria-hidden="true"></div>
     <div class="wrap footer__in">
-      <div class="footer__brand">
-        <img src="assets/img/logo-light.svg" width="873" height="602" alt="BazzBarber" loading="lazy">
-        <p>Fryzjer męski · Strzyżenie · Broda</p>
-      </div>
-      <nav class="footer__nav" aria-label="Stopka">
-        <a href="#oferta">Oferta i&nbsp;cennik</a>
-        <a href="#salon">Salon</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
-      <div class="footer__info">
-        <p>ul. Powstańców Śląskich 106, lok.&nbsp;201<br>01-466 Warszawa</p>
-        <p>Pon.–sob. 8:00–18:00</p>
-      </div>
-    </div>
-    <div class="wrap footer__base">
-      <p>© <span data-year>2026</span> BazzBarber. Wszelkie prawa zastrzeżone.</p>
-      <p class="footer__osm">Mapa: © autorzy OpenStreetMap</p>
+      <img src="assets/img/logo-light.svg" width="873" height="602" alt="BazzBarber" loading="lazy">
+      <p>© <span data-year>2026</span> BazzBarber<br>Mapa: © autorzy OpenStreetMap</p>
     </div>
   </footer>
-
-  <!-- Pasek akcji na telefonie -->
-  <div class="dock" data-dock>
-    <a class="dock__btn dock__btn--primary" href="#kontakt" data-book>
-      <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span>Zarezerwuj</span>
-    </a>
-    <a class="dock__btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Powsta%C5%84c%C3%B3w+%C5%9Al%C4%85skich+106%2C+01-466+Warszawa" target="_blank" rel="noopener">
-      <svg class="i" aria-hidden="true"><use href="#i-route"/></svg><span>Dojazd</span>
-    </a>
-  </div>
 
   <!-- Okno rezerwacji (gdy kalendarz nie jest jeszcze podpięty) -->
   <dialog class="modal" id="book-dialog" aria-labelledby="book-title">
     <form method="dialog" class="modal__box">
-      <button class="modal__close" aria-label="Zamknij" value="close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
-      <img class="modal__mark" src="assets/img/mark-light.svg" width="510" height="466" alt="">
-      <h2 class="modal__title" id="book-title">Rezerwacja online ruszy w&nbsp;dniu otwarcia</h2>
-      <p class="modal__text">Kalendarz rezerwacji uruchomimy razem z&nbsp;otwarciem salonu. Do zobaczenia przy Powstańców Śląskich 106, lokal&nbsp;201.</p>
+      <h2 id="book-title">Rezerwacja online ruszy w&nbsp;dniu otwarcia</h2>
+      <p>Kalendarz rezerwacji uruchomimy razem z&nbsp;otwarciem salonu.</p>
       <div class="modal__actions">
-        <a class="btn btn--primary" href="#kontakt" data-close-dialog>
-          <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Zobacz dojazd</span>
-        </a>
-        <button class="btn btn--ghost" value="close">Zamknij</button>
+        <a class="btn btn--copper" href="#kontakt" data-close-dialog>Zobacz dojazd</a>
+        <button class="link" value="close">Zamknij</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Podgląd zdjęcia -->
+  <!-- Podgląd zdjęcia z galerii -->
   <dialog class="viewer" id="viewer" aria-label="Podgląd zdjęcia">
-    <button class="viewer__close" type="button" aria-label="Zamknij podgląd" data-viewer-close><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <button class="viewer__nav viewer__nav--prev" type="button" aria-label="Poprzednie zdjęcie" data-viewer-prev><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    <button class="viewer__btn viewer__btn--close" type="button" data-viewer-close>Zamknij</button>
+    <button class="viewer__btn viewer__btn--prev" type="button" aria-label="Poprzednie zdjęcie" data-viewer-prev>←</button>
     <figure class="viewer__fig">
-      <img class="viewer__img" alt="" data-viewer-img>
-      <figcaption class="viewer__cap" data-viewer-cap></figcaption>
+      <img alt="" data-viewer-img>
+      <figcaption data-viewer-cap></figcaption>
     </figure>
-    <button class="viewer__nav viewer__nav--next" type="button" aria-label="Następne zdjęcie" data-viewer-next><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    <button class="viewer__btn viewer__btn--next" type="button" aria-label="Następne zdjęcie" data-viewer-next>→</button>
   </dialog>
 
   <script src="assets/js/config.js"></script>

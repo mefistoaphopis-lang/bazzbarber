@@ -13,41 +13,23 @@
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Nagłówek i pasek akcji ---------- */
-  var header = $('.header');
-  var dock = $('[data-dock]');
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY || window.pageYOffset;
-      if (header) header.classList.toggle('is-scrolled', y > 16);
-      if (dock) dock.classList.toggle('is-visible', y > 420);
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   /* ---------- Menu na telefonie ---------- */
-  var burger = $('.burger');
+  var menuBtn = $('.menu-btn');
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
-    if (burger) {
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      burger.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+    if (menuBtn) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? 'Zamknij' : 'Menu';
     }
   }
-  if (burger) {
-    burger.addEventListener('click', function () {
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
       setMenu(!document.body.classList.contains('menu-open'));
     });
     $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 940) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 860) setMenu(false); });
   }
 
   /* ---------- Rezerwacja ---------- */
@@ -73,31 +55,29 @@
     });
   }
 
-  /* ---------- Dane kontaktowe z ustawień ---------- */
+  /* ---------- Telefon i profile z ustawień ---------- */
   (function () {
     var box = $('[data-links]');
     var list = $('[data-links-list]');
     if (!box || !list) return;
     var items = [];
-    if (cfg.phone) items.push({ href: 'tel:' + cfg.phone.replace(/[^\d+]/g, ''), icon: 'phone', label: cfg.phone });
-    if (cfg.instagram) items.push({ href: cfg.instagram, icon: 'instagram', label: 'Instagram', ext: true });
-    if (cfg.facebook) items.push({ href: cfg.facebook, icon: 'facebook', label: 'Facebook', ext: true });
-    if (cfg.tiktok) items.push({ href: cfg.tiktok, icon: 'tiktok', label: 'TikTok', ext: true });
+    if (cfg.phone) items.push({ href: 'tel:' + cfg.phone.replace(/[^\d+]/g, ''), label: cfg.phone });
+    if (cfg.instagram) items.push({ href: cfg.instagram, label: 'Instagram', ext: true });
+    if (cfg.facebook) items.push({ href: cfg.facebook, label: 'Facebook', ext: true });
+    if (cfg.tiktok) items.push({ href: cfg.tiktok, label: 'TikTok', ext: true });
     if (!items.length) return;
-    items.forEach(function (it) {
-      var li = document.createElement('li');
+    items.forEach(function (it, i) {
       var a = document.createElement('a');
       a.href = it.href;
+      a.textContent = it.label;
       if (it.ext) { a.target = '_blank'; a.rel = 'noopener'; }
-      a.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-' + it.icon + '"/></svg>';
-      a.appendChild(document.createTextNode(it.label));
-      li.appendChild(a);
-      list.appendChild(li);
+      if (i) list.appendChild(document.createElement('br'));
+      list.appendChild(a);
     });
     box.hidden = false;
   })();
 
-  /* ---------- Status: otwarte / zamknięte ---------- */
+  /* ---------- Status: otwarte / zamknięte (po ustawieniu opened: true) ---------- */
   function warsawNow() {
     try {
       var parts = new Intl.DateTimeFormat('en-GB', {
@@ -117,74 +97,34 @@
     var now = warsawNow();
     var today = HOURS[now.day];
     if (today && now.minutes >= today[0] && now.minutes < today[1]) {
-      return { state: 'open', text: 'Otwarte · do ' + fmt(today[1]), day: now.day };
+      return { open: true, text: 'Otwarte do ' + fmt(today[1]) };
     }
     if (today && now.minutes < today[0]) {
-      return { state: 'closed', text: 'Zamknięte · otwieramy o ' + fmt(today[0]), day: now.day };
+      return { open: false, text: 'Zamknięte, otwieramy o ' + fmt(today[0]) };
     }
     for (var i = 1; i <= 7; i++) {
       var d = (now.day + i) % 7;
       if (HOURS[d]) {
-        var when = i === 1 ? 'jutro' : DAY_NAMES[d];
-        return { state: 'closed', text: 'Zamknięte · otwieramy ' + when + ' o ' + fmt(HOURS[d][0]), day: now.day };
+        return { open: false, text: 'Zamknięte, otwieramy ' + (i === 1 ? 'jutro' : DAY_NAMES[d]) + ' o ' + fmt(HOURS[d][0]) };
       }
     }
-    return { state: 'closed', text: 'Zamknięte', day: now.day };
+    return { open: false, text: 'Zamknięte' };
   }
   function renderStatus() {
-    var st = statusNow();
-    $$('.hours tr').forEach(function (tr) {
-      tr.classList.toggle('is-today', String(st.day) === tr.getAttribute('data-day'));
-    });
     if (!cfg.opened) return; // przed otwarciem zostaje napis „Wkrótce otwarcie”
+    var st = statusNow();
     $$('[data-status]').forEach(function (el) {
-      el.classList.toggle('is-open', st.state === 'open');
-      el.classList.toggle('is-closed', st.state === 'closed');
-      var label = $('[data-status-text]', el);
-      if (label) label.textContent = el.classList.contains('pill') ? (st.state === 'open' ? 'Otwarte teraz' : 'Zamknięte') : st.text;
+      el.textContent = st.text;
+      el.classList.toggle('is-closed', !st.open);
     });
   }
   renderStatus();
   setInterval(renderStatus, 60000);
 
-  /* ---------- Pojawianie się przy przewijaniu ---------- */
-  var revealEls = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    // kolejne elementy w tym samym rzędzie wchodzą z lekkim opóźnieniem
-    revealEls.forEach(function (el) {
-      var siblings = $$(':scope > .reveal', el.parentElement);
-      var idx = siblings.indexOf(el);
-      if (idx > 0) el.style.setProperty('--d', Math.min(idx, 5) * 80 + 'ms');
-    });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
-  /* ---------- Aktywna pozycja w menu ---------- */
-  if ('IntersectionObserver' in window) {
-    var navLinks = $$('.nav__list a');
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    $$('main section[id]').forEach(function (s) { spy.observe(s); });
-  }
-
-  /* ---------- Podgląd zdjęć ---------- */
+  /* ---------- Podgląd zdjęć (działa, gdy w galerii są zdjęcia) ---------- */
   (function () {
     var viewer = $('#viewer');
-    var tiles = $$('.tile__btn');
+    var tiles = $$('.gallery button[data-full]');
     if (!viewer || !tiles.length || typeof viewer.showModal !== 'function') return;
     var img = $('[data-viewer-img]', viewer);
     var cap = $('[data-viewer-cap]', viewer);
@@ -195,8 +135,6 @@
       var t = tiles[index];
       var thumb = $('img', t);
       img.src = t.getAttribute('data-full');
-      img.width = t.getAttribute('data-w');
-      img.height = t.getAttribute('data-h');
       img.alt = thumb ? thumb.alt : '';
       cap.textContent = t.getAttribute('data-caption') || '';
     }
@@ -212,15 +150,10 @@
       if (e.key === 'ArrowRight') show(index + 1);
     });
     viewer.addEventListener('close', function () { if (tiles[index]) tiles[index].focus(); });
-
-    var startX = null;
-    viewer.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-    viewer.addEventListener('touchend', function (e) {
-      if (startX === null) return;
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-      startX = null;
-    }, { passive: true });
+    if (tiles.length < 2) {
+      $('[data-viewer-prev]', viewer).hidden = true;
+      $('[data-viewer-next]', viewer).hidden = true;
+    }
   })();
 
   /* ---------- Mapa (ładowana dopiero, gdy zbliża się do ekranu) ---------- */
@@ -235,9 +168,7 @@
       var lat = parseFloat(el.getAttribute('data-lat'));
       var lng = parseFloat(el.getAttribute('data-lng'));
       var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      var map = L.map(el, {
-        center: [lat, lng], zoom: 16, scrollWheelZoom: false, dragging: !touch, attributionControl: true
-      });
+      var map = L.map(el, { center: [lat, lng], zoom: 16, scrollWheelZoom: false, dragging: !touch });
       map.attributionControl.setPrefix(false);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -245,16 +176,13 @@
       }).addTo(map);
       var pin = L.divIcon({
         className: 'map-pin',
-        iconSize: [46, 58],
-        iconAnchor: [23, 56],
-        html: '<svg viewBox="0 0 46 58" aria-hidden="true"><defs><linearGradient id="pin-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b792"/><stop offset=".55" stop-color="#b8825f"/><stop offset="1" stop-color="#8a5a3e"/></linearGradient></defs>' +
-          '<path d="M23 56C23 56 43 37 43 22A20 20 0 0 0 3 22C3 37 23 56 23 56Z" fill="url(#pin-g)" stroke="#0e0e0f" stroke-width="2"/>' +
-          '<circle cx="23" cy="22" r="11.5" fill="#0e0e0f"/>' +
-          '<g fill="none" stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(14.5 13.5) scale(.71)"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></g></svg>'
+        iconSize: [32, 42],
+        iconAnchor: [16, 41],
+        html: '<svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 41S30 27 30 16A14 14 0 0 0 2 16C2 27 16 41 16 41Z" fill="#b9825f" stroke="#131313" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#131313"/></svg>'
       });
       L.marker([lat, lng], { icon: pin, keyboard: false, title: 'BazzBarber, lokal 201' })
         .addTo(map)
-        .bindTooltip('BazzBarber <b>· lok. 201</b>', { permanent: true, direction: 'top', offset: [0, -58], className: 'map-label' });
+        .bindTooltip('BazzBarber', { permanent: true, direction: 'top', offset: [0, -44], className: 'map-label' });
       setTimeout(function () { map.invalidateSize(); }, 200);
     }
 
