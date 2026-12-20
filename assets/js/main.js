@@ -57,20 +57,28 @@
 
   /* ---------- Telefon i profile z ustawień ---------- */
   (function () {
+    var phoneBox = $('[data-phone]');
+    var phoneLink = $('[data-phone-link]');
+    if (cfg.phone && phoneBox && phoneLink) {
+      phoneLink.href = 'tel:' + cfg.phone.replace(/[^\d+]/g, '');
+      phoneLink.textContent = cfg.phone.replace(/^\+48\s*/, ''); // numer krajowy pokazujemy bez +48
+      phoneBox.hidden = false;
+    }
+
     var box = $('[data-links]');
     var list = $('[data-links-list]');
     if (!box || !list) return;
     var items = [];
-    if (cfg.phone) items.push({ href: 'tel:' + cfg.phone.replace(/[^\d+]/g, ''), label: cfg.phone });
-    if (cfg.instagram) items.push({ href: cfg.instagram, label: 'Instagram', ext: true });
-    if (cfg.facebook) items.push({ href: cfg.facebook, label: 'Facebook', ext: true });
-    if (cfg.tiktok) items.push({ href: cfg.tiktok, label: 'TikTok', ext: true });
+    if (cfg.instagram) items.push({ href: cfg.instagram, label: 'Instagram' });
+    if (cfg.facebook) items.push({ href: cfg.facebook, label: 'Facebook' });
+    if (cfg.tiktok) items.push({ href: cfg.tiktok, label: 'TikTok' });
     if (!items.length) return;
     items.forEach(function (it, i) {
       var a = document.createElement('a');
       a.href = it.href;
       a.textContent = it.label;
-      if (it.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.target = '_blank';
+      a.rel = 'noopener';
       if (i) list.appendChild(document.createElement('br'));
       list.appendChild(a);
     });

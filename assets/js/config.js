@@ -13,7 +13,7 @@ window.BAZZ_CONFIG = {
   bookingUrl: "",
 
   // Telefon w formacie "+48 600 000 000".
-  phone: "",
+  phone: "+48 513 869 037",
 
   // Pełne adresy profili, np. "https://www.instagram.com/nazwa_profilu".
   instagram: "",
